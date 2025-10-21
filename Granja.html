@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Granja</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <header>
+            <!-- place navbar here -->
+        </header>
+        <main>
+            <script>
+
+                //Clase oveja con sus métodos
+               
+                class Oveja{
+                    constructor(raza, color, maxLeche){
+                        this.raza = raza ;
+                        this.color =  'blanco';
+                        this.maxLeche = maxLeche;
+                        this.esquilada = false;
+                        this.embarazada = false;
+                        this.totalLeche = 0;
+                    }
+
+                    setEmbarazada(valor) {
+                        if (typeof valor === 'boolean') {
+                            this.embarazada = valor;
+                        } else {
+                            console.log('Debe ser true o false');
+                        }
+                    }
+
+                    setEsquilada(valor) {
+                        if (typeof valor === 'boolean') {
+                            this.esquilada = valor;
+                        } else {
+                            console.log('Debe ser true o false');
+                        }
+                    }
+
+                    ordeñar(){
+                        if(this.embarazada){
+                            return 0;
+                        } else{
+                            let litros = Math.random() * this.maxLeche;
+                            this.totalLeche += litros;
+                            console.log(`Ordeñada ${litros} L`)
+                            return litros
+                        }
+                    }
+
+                    balar(){
+                        console.log(`Beeeeeee`);
+                    }
+
+                    toString() {
+                        return `Oveja de raza ${this.raza}, color ${this.color} y total leche: ${this.totalLeche}L`;
+                    }
+                }
+                
+                //Clase conejo con sus métodos
+             
+
+                class Conejo{
+                    constructor(color, posicionOrejas){
+                        this.color = color;
+                        this.posicionOrejas = posicionOrejas;
+                        this.cariño = Math.random() * 100;
+                        this.roer = Math.random() * 100;
+                        this.indiceAchuchabilidad = this.cariño/this.roer;
+
+                    }
+
+                    esAchuchable(){
+                        if(this.indiceAchuchabilidad > 0.5){
+                            console.log(`Es achuchable :3 `);
+                            return true;
+                        } else { 
+                            console.log(`Bufff`);
+                            return false;
+                        }  
+                    }
+
+                    toString() {
+                        let infoConejo = `Conejo ${this.color}, las orejas van para ${this.posicionOrejas}`;
+                        if(this.esAchuchable()) infoConejo += `, quiero ser tu mejor amigooo`;
+                        return infoConejo;
+                    }
+                }
+
+
+
+                //Clase Gallina con sus métodos
+              
+
+                class Gallina {
+                    constructor(colorHuevos, edadDias){
+                        this.colorHuevos = colorHuevos;
+                        this.cantidadTotalHuevos = 0;
+                        this.indicePonibilidad = 0;
+                        this.cantidadHuevosUltimaSemana = 0;
+                        this.edadDias = edadDias
+                    }
+
+                    ponerHuevos (){
+                        this.cantidadTotalHuevos += 1 ;
+                        this.cantidadHuevosUltimaSemana += 1;
+                        this.cacarear();
+                    }
+
+                    cacarear(){
+                    console.log(`caaaaa caaaca ca caaaaaa`);
+                    }
+
+                    nuevaSemana(){
+                        this.cantidadHuevosUltimaSemana = 0;
+                    }
+
+                    calcIndicePonibilidad(){
+                        if (this.edadDias > 180) {
+                            return this.indicePonibilidad = this.cantidadTotalHuevos / (this.edadDias - 180); //6 meses son 180 días
+                        }
+                        else {
+                            document.writeln(`Aún no es una gallina adulta`);
+                            return 0;
+                        }
+                    }
+
+                    controlarGallina(){
+                        this.calcIndicePonibilidad();
+
+                        if(this.edadDias > 365 && this.indicePonibilidad < 0.1){
+                            document.writeln(`Hay que avisar a Gallina Blanca`)
+                        }
+
+                        if(this.cantidadHuevosUltimaSemana == 0){
+                            document.writeln(`Hay que avisar a Gallina Blanca`)
+                        }
+                    }
+
+                    toString() {
+                        let infoGallina = `Gallina ${this.colorHuevos}, lleva ${this.cantidadTotalHuevos} huevos en total, lleva ${this.cantidadHuevosUltimaSemana} huevos en la última semana`;
+                        if(this.indicePonibilidad < 0.1) infoGallina += `, Poooo po po po, me voy al puchero`;
+                        return infoGallina;
+                     }
+                }
+
+
+                //Clase vaca con sus métodos
+             
+                class Vaca{
+                    constructor(color, longitudCuernos, maxLeche, tipoLeche, embarazada){
+                        this.color = color;
+                        this.longitudCuernos = longitudCuernos;
+                        this.maxLeche = maxLeche;
+                        this.tipoLeche = tipoLeche;
+                        this.embarazada = false;
+                        this.totalLeche = 0;
+
+                    }
+
+                    setEmbarazada(valor) {
+                        if (typeof valor === 'boolean') {
+                            this.embarazada = valor;
+                        } else {
+                            console.log('Debe ser true o false');
+                        }
+                    }
+
+                    ordeñar(){
+                        if(this.embarazada){
+                            return 0;
+                        } else{
+                            let litros = Math.random() * this.maxLeche;
+                            this.totalLeche += litros;
+                            console.log("Muuuuuuu-cho cuidado que tengo cuernos"); 
+                            console.log(`Ordeñada ${litros} L`)
+                            return litros
+                        }
+                    }
+
+                    mugir(){
+                        console.log("Muuuuuuu-cho cuidado que tengo cuernos"); 
+                    }
+
+
+                    toString() {
+                        let infoVaca = `Vaca ${this.color}, lleva ${this.totalLeche} L de leche en total `;
+                        if(this.embarazada) infoVaca += `Estoy esperando un ternerito`;
+                        return infoVaca;
+                     }
+                }
+
+
+                //Clase gallo con sus métodos
+                
+                class Gallo{
+                            constructor(raza){
+                                this.raza = raza;
+                                const colores = ["azul", "verde", "amarillo", "marrón", "blanco", "negro", "gris"];
+                                this.color = colores.filter(() => Math.random() < 0.5);
+                                this.ultimoCanto = new Date(0);
+                            }
+
+                           cantar (){
+                                const ahora = new Date();
+                                const horas = ahora.getHours();
+                                const minutos = ahora.getMinutes();
+
+                                const esHoraPermitida = horas >= 4 && horas < 8;
+
+                                let puedeCantar = true;
+                                if(this.ultimoCanto) {
+                                    const diferenciaMilisegundos = ahora - this.ultimoCanto;
+                                    const diferenciaMin = diferenciaMilisegundos / (1000 * 60); //convierto los milisegundos a minutos
+                                    if(diferenciaMin < 5) puedeCantar = false;
+                                }
+
+                                if(esHoraPermitida || puedeCantar) {
+                                    console.log("kikirikiiiiii");
+                                    this.ultimoCanto = ahora; 
+                                } else {
+                                    console.log("poo popopo pooo");
+                                }
+                            }
+
+                            toString() {
+                                let infoGallo = `Gallo ${this.color}, el último canto fue ${this.ultimoCanto}`;
+                                return infoGallo;
+                            }
+                        }
+                
+                
+                //Manipulamos los animales de ejemplo
+
+                let oveja1 = new Oveja("churra", "blanco", 10, true, false, 0);
+                    oveja1.ordeñar(); 
+                    oveja1.ordeñar();  
+                    oveja1.embarazada = true;
+                    oveja1.ordeñar(); 
+                    oveja1.color = "marrón";
+                    oveja1.balar();
+
+
+                 let conejo1 = new Conejo(["azul","rojo","verde"], "abajo");
+                    conejo1.esAchuchable();  
+                    if (!conejo1.esAchuchable()) {
+                    conejo1.cariño = 100;
+                    conejo1.roer = 60;
+                    conejo1.indiceAchuchabilidad = conejo1.cariño / conejo1.roer;
+                    conejo1.esAchuchable();  
+                    }
+                    
+
+                let gallina1 = new Gallina("azul fosforito", 210);
+                    gallina1.calcIndicePonibilidad(); 
+                    gallina1.ponerHuevos();
+                    gallina1.ponerHuevos();
+                    gallina1.ponerHuevos();
+                    gallina1.calcIndicePonibilidad();
+
+                
+                            
+                let vaca1 = new Vaca("negro", 0.1, 20, "desnatada", false);
+                    vaca1.ordeñar();
+                    vaca1.ordeñar();
+                    vaca1.ordeñar();
+                    vaca1.ordeñar();
+                    vaca1.ordeñar();
+                    vaca1.toString();
+                
+                
+                let gallo1 = new Gallo("azarqueliana");
+                    gallo1.cantar();
+                    gallo1.cantar();
+
+                //Imprimimos los animales de ejemplo
+
+                document.writeln("<h2>Manipular animales de prueba</h2>");
+                document.writeln(oveja1.toString() + "<br>");
+                document.writeln(conejo1.toString() + "<br>");
+                document.writeln(gallina1.toString() + "<br>");
+                document.writeln(vaca1.toString() + "<br>");
+                document.writeln(gallo1.toString() + "<br>");
+
+
+                //Creamos las cuadras
+
+                const cuadra = {
+                        ovejas: [],
+                        conejos: [],
+                        gallinas: [],
+                        vacas: [],
+                        gallo: [gallo1]
+                    }
+                   
+                //Funcion para dar valores aleatorios
+
+                function random(min, max) {
+                    return Math.floor(Math.random() * (max - min + 1)) + min;
+                }               
+                
+                
+                //Creamos los animales de forma aleatoria
+
+                for (let i = 0; i < random(5, 10); i++) {
+                    const razasOveja = ["merina", "churra", "manchega", "lincoln"];
+                    let raza = razasOveja[random(0, razasOveja.length - 1)];
+                    let color = ["negro", "marrón", "gris", "blanco"][random(0, 3)];
+                    let maxLeche = random(0, 100);
+                    let esquiladas = [true, false][random(0, 1)];
+                    let embarazada = [true, false][random(0,1)];
+                    cuadra.ovejas.push(new Oveja(raza, color, maxLeche, esquiladas, embarazada));
+                }
+
+                
+                for (let i = 0; i < random(5, 10); i++) {
+                    const colores = ["blanco", "marrón", "negro", "gris", "rojo", "azul", "verde"];
+                    let color = colores[random(0, colores.length - 1)];
+                    let orejas = ["arriba", "abajo"][random(0, 1)];
+                    cuadra.conejos.push(new Conejo(color, orejas));
+                }
+
+                for (let i = 0; i < random(5, 10); i++) {
+                    const coloresHuevos = ["blanco", "marrón", "azul", "verde"];
+                    let color = coloresHuevos[random(0, coloresHuevos.length -1)];
+                    let edadDias = random(0, 1000); 
+                    cuadra.gallinas.push(new Gallina(color, edadDias));
+                }
+
+                for (let i = 0; i < random(5, 10); i++) {
+                    const colores = ["blanco", "marrón", "negro", "gris", "rojo", "azul", "verde"];
+                    let color = colores[random(0, colores.length -1)];
+                    let longitudCuernos = (Math.random() * 3); 
+                    let maxLeche = random(0, 100);
+                    const tiposLeche = ["entera", "desnatada", "semidesnatada", "merengada"];
+                    let tipoLeche = tiposLeche[random(0, tiposLeche.length -1)];
+                    let embarazada = [true, false][random(0,1)];
+                    cuadra.vacas.push(new Vaca(color, longitudCuernos, maxLeche, tipoLeche, embarazada));
+                }
+
+                //Imprimimos los animales que hay en la granja
+
+                document.writeln("<h2>Animales en la granja</h2>");
+                    for (let tipo in cuadra) {
+                        document.writeln(`<h3>${tipo}</h3>`);
+                        for (let animal of cuadra[tipo]) {
+                            document.writeln(animal.toString() + "<br>");
+                        }
+                    }
+                
+
+                //Seleccionamos los animales según las características
+
+                const ovejaMaxLeche = cuadra.ovejas.reduce(function(ovejaMaxLeche, ovejaActual) {
+                    if (ovejaActual.maxLeche > ovejaMaxLeche.maxLeche) {
+                        return ovejaActual;
+                    } else {
+                        return ovejaMaxLeche;
+                    }
+                }, cuadra.ovejas[0]);
+
+
+                const conejoMaxAchuchable = cuadra.conejos.reduce(function(conejoMaxAchuchable, conejoActual) {
+                    if (conejoActual.indiceAchuchabilidad > conejoMaxAchuchable.indiceAchuchabilidad) {
+                        return conejoActual;
+                    } 
+                    return conejoMaxAchuchable;
+                }, cuadra.conejos[0]);
+
+                
+                const gallinaMasVieja = cuadra.gallinas.reduce(function (gallinaMaxEdad, gallinaActual) {
+                    if (gallinaActual.edadDias > gallinaMaxEdad.edadDias) {
+                        return gallinaActual;
+                    } 
+                    return gallinaMaxEdad;
+                }, cuadra.gallinas[0]);
+
+
+                const vacaCuernosLargos = cuadra.vacas.reduce(function(vacaMaxLargoCuernos, vacaActual) {
+                    if (vacaActual.longitudCuernos > vacaMaxLargoCuernos.longitudCuernos) {
+                        return vacaActual;
+                    } 
+                    return vacaMaxLargoCuernos;
+                }, cuadra.vacas[0]);
+
+                //Guardamos los animales en un array
+
+                const AnimalesSelectos = [ovejaMaxLeche, conejoMaxAchuchable, gallinaMasVieja, vacaCuernosLargos];
+
+                //Imprimimos los animales
+
+                document.writeln("<h2>Animales seleccionados</h2>");
+                    for (let animal of AnimalesSelectos) {
+                        document.writeln(animal.toString() + "<br>");
+                    }
+
+                //Serializar en JSON
+                
+                const jsonAnimalesSelectos = JSON.stringify(AnimalesSelectos, null, 3);
+                document.writeln("<h3>JSON de animales seleccionados en la consola</h3>");
+                console.log(jsonAnimalesSelectos);
+        </script>
+        </main>
+        <footer>
+            <!-- place footer here -->
+        </footer>
+        <!-- Bootstrap JavaScript Libraries -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"
+        ></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>
